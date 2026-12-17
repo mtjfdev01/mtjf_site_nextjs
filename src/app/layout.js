@@ -1,4 +1,11 @@
-import { Poppins, Montserrat } from 'next/font/google';
+import {
+  Poppins,
+  Montserrat,
+  Baloo_2,
+  Work_Sans,
+  IBM_Plex_Mono,
+  Noto_Nastaliq_Urdu,
+} from 'next/font/google';
 import './globals.css';
 import AppShell from '@/components/layout/AppShell';
 import ThirdPartyTrackers from '@/components/analytics/ThirdPartyTrackers';
@@ -18,11 +25,43 @@ const montserrat = Montserrat({
   variable: '--font-montserrat',
 });
 
+const baloo2 = Baloo_2({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-baloo-2',
+});
+
+const workSans = Work_Sans({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-work-sans',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-ibm-plex-mono',
+});
+
+const notoNastaliqUrdu = Noto_Nastaliq_Urdu({
+  subsets: ['arabic'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-noto-nastaliq-urdu',
+});
+
 export const metadata = {
   metadataBase: new URL('https://mtjfoundation.org'),
   title: {
     default: 'MTJ Foundation',
-    template: 'MTJ Foundation',
+    template: '%s | MTJ Foundation',
   },
   description:
     'Molana Tariq Jamil (MTJ) Foundation is a non-profit organization in Pakistan dedicated to healthcare, education, clean water, orphan care, and disaster relief.',
@@ -76,7 +115,7 @@ const organizationSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${montserrat.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${poppins.variable} ${montserrat.variable} ${baloo2.variable} ${workSans.variable} ${ibmPlexMono.variable} ${notoNastaliqUrdu.variable}`} suppressHydrationWarning>
       <body className={poppins.className} suppressHydrationWarning>
         <script
           type="application/ld+json"

@@ -16,6 +16,9 @@ const CoreValues = lazy(() =>
 );
 const Directors = lazy(() => import("../components/directors/Directors"));
 const Team = lazy(() => import("../components/team/Team"));
+const ProductShowcase = lazy(() =>
+  import("../components/productShowcase/ProductShowcase")
+);
 const FinancialReports = lazy(() =>
   import("../components/financialReports/FinancialReports")
 );
@@ -64,7 +67,12 @@ const About = () => {
                   "His vision inspires our teams to lead with humility, fostering a culture rooted in faith, integrity, and inclusive progress.",
                 ]}
               />
-              <Team />
+              {/* <Suspense fallback={null}>
+                <ProductShowcase />
+              </Suspense> */}
+               <Suspense fallback={null}>
+                <Team />
+              </Suspense>
               <FinancialReports />
             {/* <Suspense fallback={null}>
               <Events />

@@ -1,5 +1,3 @@
-'use client';
-
 import NewFooter from '../components/new_footer/NewFooter'
 import './NewFooterPage.css'
 

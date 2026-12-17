@@ -1,0 +1,181 @@
+/* Product showcase — SaaS hero band.
+   Built entirely on the existing design tokens (colours, type scale, spacing,
+   radius and shadows) so it reads as part of the current site. */
+
+.showcase {
+  position: relative;
+  width: 100%;
+  padding: var(--space-80) 0 var(--space-64);
+  background-color: var(--color-white);
+  overflow: hidden;
+}
+
+/* ---------- Top: section heading (markup reused from the Team section) ---------- */
+.showcase .team-heading-block {
+  display: flex;
+  justify-content: center !important;
+  align-items: flex-start;
+  gap: 10vw;
+}
+
+.showcase .team-heading-row {
+  margin-top: var(--space-16);
+}
+
+.showcase .team-title {
+  color: var(--color-black);
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------
+   Middle: endless 3D curved gallery.
+   Cards ride on a fixed 3D arc: the outer cards swing towards the
+   viewer and grow, the centre ones recede and shrink. Every card
+   carries a single normalised value (--p, -1 … 0 … 1) that the
+   keyframe-free transform below turns into position + depth + tilt.
+   --------------------------------------------------------------- */
+.showcase__fan {
+  /* Card size, spacing and the curvature of the arc. */
+  --showcase-card-w: clamp(120px, 9vw, 184px);
+  --showcase-gap: clamp(10px, 1vw, 20px);
+  --showcase-persp: 1050px; /* depth of the 3D scene */
+  --showcase-depth: 150px; /* how far the outer cards swing towards the viewer */
+  /* Negative so the OUTER edge of each off-centre card leans towards the
+     viewer (left card → left edge forward, right card → right edge forward),
+     which is what bends the row into the concave arc of the reference. */
+  --showcase-rotate: -38deg;
+  --showcase-grow: 1.25; /* extra scale the outer cards gain */
+  --showcase-lift: clamp(14px, 2.6vw, 46px); /* outer cards ride up along the curved path */
+  --showcase-spread: clamp(200px, 26vw, 500px); /* extra gap that opens up at the edges */
+
+  position: relative;
+  margin-top: var(--space-56);
+  overflow: hidden;
+  /* Cards dissolve into the page background at both ends. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+
+.showcase__stage {
+  perspective: var(--showcase-persp);
+  perspective-origin: 50% 50%;
+}
+
+.showcase__strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--showcase-gap);
+  width: max-content;
+  padding-block: clamp(110px, 12vw, 210px);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.showcase__card {
+  --p: 0; /* -1 (far left) .. 0 (centre) .. 1 (far right) */
+  --pa: 0; /* |--p| */
+
+  flex: 0 0 var(--showcase-card-w);
+  margin: 0;
+  transform-origin: 50% 50%;
+  /* Every card is bent along the same 3D arc: the row opens up as it
+     approaches the edges (--pa spread), swings towards the viewer and grows,
+     and tilts inwards so the whole band reads as one continuous curve. */
+  transform: translateX(calc(var(--p) * var(--pa) * var(--showcase-spread)))
+    translateY(calc(var(--pa) * var(--pa) * var(--showcase-lift) * -1))
+    translateZ(calc(var(--pa) * var(--pa) * var(--showcase-depth)))
+    rotateY(calc(var(--p) * var(--showcase-rotate)))
+    scale(calc(1 + var(--pa) * var(--pa) * var(--showcase-grow)));
+}
+
+.showcase__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-100);
+  box-shadow: var(--shadow-md);
+}
+
+/* Name + role sit inside the card so they travel with their own image. */
+.showcase__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: var(--space-12);
+  text-align: center;
+}
+
+.showcase__name {
+  color: var(--color-black);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.showcase__role {
+  margin-top: var(--space-4);
+  color: var(--color-600);
+  font-size: var(--fs-12);
+  line-height: 1.35;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1199px) {
+  .showcase__fan {
+    --showcase-persp: 980px;
+    --showcase-depth: 140px;
+    --showcase-rotate: -36deg;
+    --showcase-grow: 1.2;
+    --showcase-spread: clamp(190px, 26vw, 460px);
+  }
+}
+
+@media (max-width: 991px) {
+  .showcase__fan {
+    --showcase-card-w: clamp(104px, 13vw, 160px);
+    --showcase-persp: 900px;
+    --showcase-depth: 120px;
+    --showcase-rotate: -32deg;
+    --showcase-grow: 1.1;
+    --showcase-lift: clamp(12px, 2.4vw, 36px);
+    --showcase-spread: clamp(150px, 26vw, 360px);
+  }
+
+  .showcase__strip {
+    padding-block: clamp(96px, 13vw, 180px);
+  }
+}
+
+@media (max-width: 767px) {
+  .showcase {
+    padding: var(--space-56) 0 var(--space-48);
+  }
+
+  .showcase .team-heading-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .showcase__fan {
+    /* Keep the curved 3D motion, just a shallower arc for narrow screens. */
+    --showcase-card-w: clamp(88px, 22vw, 140px);
+    --showcase-gap: 8px;
+    --showcase-persp: 780px;
+    --showcase-depth: 90px;
+    --showcase-rotate: -26deg;
+    --showcase-grow: 0.95;
+    --showcase-lift: clamp(8px, 3vw, 24px);
+    --showcase-spread: clamp(50px, 20vw, 120px);
+
+    margin-top: var(--space-32);
+  }
+
+  .showcase__strip {
+    padding-block: clamp(100px, 26vw, 170px);
+  }
+}

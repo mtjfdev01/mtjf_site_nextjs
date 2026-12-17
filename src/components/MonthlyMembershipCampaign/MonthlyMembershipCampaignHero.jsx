@@ -1,6 +1,6 @@
 'use client';
 
-import { assetSrc } from '@/lib/assetSrc';
+import { getImageProps } from 'next/image';
 import Link from 'next/link';
 import { useCallback } from 'react'
 import { useLocation, useNavigate } from '@/lib/routerCompat';
@@ -59,6 +59,33 @@ const MonthlyMembershipCampaignHero = ({ hero }) => {
     })
   }, [navigate, setDonationFormData, updateProjectDonation, currentPageUrl])
 
+  const commonHeroImg = {
+    alt: 'MTJ Foundation beneficiary or programme',
+    priority: true,
+    fetchPriority: 'high',
+    loading: 'eager',
+    decoding: 'sync',
+    quality: 65,
+  }
+  const {
+    props: { srcSet: desktopSrcSet, ...heroImgProps },
+  } = getImageProps({
+    ...commonHeroImg,
+    src: heroWeb,
+    width: heroWeb.width,
+    height: heroWeb.height,
+    sizes: '(min-width: 768px) 50vw, 100vw',
+  })
+  const {
+    props: { srcSet: mobileSrcSet },
+  } = getImageProps({
+    ...commonHeroImg,
+    src: heroMobile,
+    width: heroMobile.width,
+    height: heroMobile.height,
+    sizes: '100vw',
+  })
+
   return (
     <section className="membership-hero" aria-labelledby="membership-title">
       <div className="membership-shell membership-hero__inner">
@@ -78,8 +105,9 @@ const MonthlyMembershipCampaignHero = ({ hero }) => {
         </div>
         <div className="membership-hero__visual">
           <picture className="membership-art membership-art--hero">
-            <source media="(max-width: 767px)" srcSet={assetSrc(heroMobile)} />
-            <img src={assetSrc(heroWeb)} alt="MTJ Foundation beneficiary or programme" />
+            <source media="(max-width: 767px)" srcSet={mobileSrcSet} />
+            <source media="(min-width: 768px)" srcSet={desktopSrcSet} />
+            <img {...heroImgProps} />
           </picture>
           <div
             className="membership-member-card membership-member-card--clickable"

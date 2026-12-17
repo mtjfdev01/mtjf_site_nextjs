@@ -2,8 +2,9 @@
 
 import { useInViewOnce } from '../../hooks/useInViewOnce'
 
-const ProjectsAnimatedItem = ({ index, className = '', children }) => {
-  const [itemRef, isVisible] = useInViewOnce({ rootMargin: '80px', threshold: 0.15 })
+const ProjectsAnimatedItem = ({ index, className = '', immediate = false, children }) => {
+  const [itemRef, observedVisible] = useInViewOnce({ rootMargin: '80px', threshold: 0.15 })
+  const isVisible = immediate || observedVisible
 
   return (
     <div

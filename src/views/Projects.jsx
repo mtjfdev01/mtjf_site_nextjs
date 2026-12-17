@@ -1,22 +1,18 @@
 'use client';
 
-import { assetSrc } from '@/lib/assetSrc';
+import Image from 'next/image';
 import React, { Suspense, lazy } from 'react'
 import Link from 'next/link';
 import { useNavigate } from '@/lib/routerCompat';
 import '../components/projects/ProjectsPage.css'
 import '../components/projects/ProjectsCardsAnimation.css'
 import ProjectsAnimatedItem from '../components/projects/ProjectsAnimatedItem'
-import image1 from '../assets/img/projects/hero-project.webp'
-import PageHeader from '../components/pageHeader/PageHeader'
 import { PROJECTS_LISTING_DATA } from '../data/projectsData'
 import {
   useWebsiteProjectsListing,
   USE_DMS_WEBSITE_PROJECTS_LISTING,
 } from '../hooks/useWebsiteProjectsListing'
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
-import LazyImage from '../components/common/LazyImage'
-import { useCart } from '../contexts/CartContext'
 
 // const Events = lazy(() => import('../components/events/Events'))
 //   const QuickBlogs = lazy(() => import('../components/quickblogs'))
@@ -26,19 +22,13 @@ const DonationCta = lazy(() =>
 const Footer = lazy(() => import('../components/footer/Footer'))
 const Newsletter = lazy(() => import('../components/newsletter/Newsletter'))
 const ProjectsTestimonial = lazy(() => import('../components/projectsTestimonial/ProjectsTestimonial'))
-const Projects = () => {
+const Projects = ({ hero }) => {
   const navigate = useNavigate()
-  const { shortDonate } = useCart()
   // Static projectsData.js by default; API only when USE_DMS_WEBSITE_PROJECTS_LISTING is true
   const projects = useWebsiteProjectsListing(
     PROJECTS_LISTING_DATA,
     USE_DMS_WEBSITE_PROJECTS_LISTING,
   )
-  // First component after header - loads immediately
-  const [projectsRef, showProjects] = useIntersectionObserver({ 
-    rootMargin: '50px',
-    loadImmediately: true 
-  });
   // Next component - loads on short scroll
   const [testimonialRef, showTestimonial] = useIntersectionObserver({ 
     rootMargin: '100px'
@@ -51,77 +41,72 @@ const Projects = () => {
   return (
     <>
       <section className="projects-page-section container py-48">
-        <PageHeader image={image1} />
+        {hero}
 
-        {/* First component after header - loads immediately */}
-        <div ref={projectsRef}>
-          {showProjects && (
-            <>
-              <div className="projects-page-header text-center mb-48">
-                <h2 className="heading-secondary">Our Work</h2>
-                <h2 className='mt-0'style={{maxWidth: '90vw', margin: '0 auto'}}>Explore our programs and see how your contribution transforms futures</h2>
-              </div>
+        <div>
+          <div className="projects-page-header text-center mb-48">
+            <h1 className="heading-secondary">Our Work</h1>
+            <p className='mt-0' style={{maxWidth: '90vw', margin: '0 auto'}}>Explore our programs and see how your contribution transforms futures</p>
+          </div>
 
-              <div className="projects-page-grid grid grid-2 gap-32 projects-cards-animated"> 
-                {projects.map((project, index) => (
-                  <ProjectsAnimatedItem
-                    key={project.id}
-                    index={index}
-                    className="projects-page-item"
+          <div className="projects-page-grid grid grid-2 gap-32 projects-cards-animated"> 
+            {projects.map((project, index) => (
+              <ProjectsAnimatedItem
+                key={project.id}
+                index={index}
+                immediate={index === 0}
+                className="projects-page-item"
+              >
+                <h2 className="heading-secondary projects-page-card-title mb-16 text-center">{project.title}</h2>
+                <Link href={`/projects/${project.id}`}>
+                  <div
+                    className="projects-page-card card relative overflow-hidden"
                   >
-                    <h2 className="heading-secondary projects-page-card-title mb-16 text-center">{project.title}</h2>
-                    <Link href={`/projects/${project.id}`}>
-                      <div
-                        className="projects-page-card card relative overflow-hidden"
-                      >
-                        <div className="projects-page-image-container relative w-100 h-100">
-                          {/* <LazyImage
-                            src={project.image}
-                            alt={project.title}
-                            className="projects-page-image"
-                          /> */}
-                          <img src={assetSrc(project.image)} alt={project.title} className="projects-page-image" />
-                          <div className="projects-page-overlay absolute w-100 h-100"></div>
-                        </div>
+                    <div className="projects-page-image-container relative w-100 h-100">
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        className="projects-page-image"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        quality={65}
+                        priority={index === 0}
+                        fetchPriority={index === 0 ? 'high' : undefined}
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                      />
+                      <div className="projects-page-overlay absolute w-100 h-100"></div>
+                    </div>
 
-                      <div className="projects-page-content absolute w-100 h-100 flex flex-col justify-end p-24">
-                        {project.subtitle && (
-                          <p className="text-sm text-white mb-8 projects-page-subtitle">
-                            {project.subtitle}
-                          </p>
-                        )}
-                        <p className="text-sm text-white mb-24 projects-page-description">
-                          {project.description}
-                        </p>
+                  <div className="projects-page-content absolute w-100 h-100 flex flex-col justify-end p-24">
+                    {project.subtitle && (
+                      <p className="text-sm text-white mb-8 projects-page-subtitle">
+                        {project.subtitle}
+                      </p>
+                    )}
+                    <p className="text-sm text-white mb-24 projects-page-description">
+                      {project.description}
+                    </p>
 
-                          <div className="projects-page-actions flex gap-12">
-                            <button
-                              type="button"
-                              className="projects-page-donate-btn"
-                              onClick={(e) => {
-                                e.preventDefault()
-                                navigate(`/donate/${project.id}`)
-                              }}
-                            >
-                              {project.donateButtonText || 'Donate'}
-                            </button>
-                            {/* <Link href={project.learnMorePath}> */}
-                              <button
-                                type="button"
-                                className="projects-page-learn-btn"
-                              >
-                                Learn More
-                              </button>
-                            {/* </Link> */}
-                          </div>
-                        </div>
+                      <div className="projects-page-actions flex gap-12">
+                        <button
+                          type="button"
+                          className="projects-page-donate-btn"
+                          onClick={(e) => {
+                            e.preventDefault()
+                            navigate(`/donate/${project.id}`)
+                          }}
+                        >
+                          {project.donateButtonText || 'Donate'}
+                        </button>
+                        <span className="projects-page-learn-btn">
+                          Learn More
+                        </span>
                       </div>
-                      </Link>
-                  </ProjectsAnimatedItem>
-                ))}
-              </div>
-            </>
-          )}
+                    </div>
+                  </div>
+                  </Link>
+              </ProjectsAnimatedItem>
+            ))}
+          </div>
         </div>
       </section>
 

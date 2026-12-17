@@ -24,7 +24,9 @@ axiosInstance.interceptors.request.use(
     return config;
   },
   (error) => {
-    console.error('Request error:', error);
+    if (process.env.NODE_ENV === 'development') {
+      console.error('Request error:', error);
+    }
     return Promise.reject(error);
   }
 );
@@ -32,32 +34,36 @@ axiosInstance.interceptors.request.use(
 // Add a response interceptor to handle errors
 axiosInstance.interceptors.response.use(
   (response) => {
-    console.log('Response received:', {
-      status: response.status,
-      headers: response.headers,
-      data: response.data
-    });
+    if (process.env.NODE_ENV === 'development') {
+      console.log('Response received:', {
+        status: response.status,
+        headers: response.headers,
+        data: response.data
+      });
+    }
     return response;
   },
   (error) => {
-    console.warn('Response error:', {
-      message: error.message,
-      code: error.code,
-      response: error.response ? {
-        status: error.response.status,
-        statusText: error.response.statusText,
-        headers: error.response.headers,
-        data: error.response.data
-      } : 'No response',
-      config: {
-        url: error.config?.url,
-        method: error.config?.method,
-        baseURL: error.config?.baseURL,
-        headers: error.config?.headers,
-        withCredentials: error.config?.withCredentials,
-        origin: typeof window !== 'undefined' ? window.location.origin : ''
-      }
-    });
+    if (process.env.NODE_ENV === 'development') {
+      console.warn('Response error:', {
+        message: error.message,
+        code: error.code,
+        response: error.response ? {
+          status: error.response.status,
+          statusText: error.response.statusText,
+          headers: error.response.headers,
+          data: error.response.data
+        } : 'No response',
+        config: {
+          url: error.config?.url,
+          method: error.config?.method,
+          baseURL: error.config?.baseURL,
+          headers: error.config?.headers,
+          withCredentials: error.config?.withCredentials,
+          origin: typeof window !== 'undefined' ? window.location.origin : ''
+        }
+      });
+    }
     
     return Promise.reject(error);
   }

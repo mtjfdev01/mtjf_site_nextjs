@@ -26,19 +26,19 @@ const OurStory = () => {
             <span className="orbit-ring ring-3" />
 
             <div className="orbit-center shadow-lg">
-              <img src={assetSrc(centralImg)} alt="Donate" />
+              <img src={assetSrc(centralImg)} alt="Donate" loading="lazy" decoding="async" />
             </div>
 
             <figure className="orbit-avatar avatar-top-left shadow-lg">
-              <img src={assetSrc(topLeftImg)} alt="Volunteer 1" />
+              <img src={assetSrc(topLeftImg)} alt="Volunteer 1" loading="lazy" decoding="async" />
             </figure>
 
             <figure className="orbit-avatar avatar-bottom-left shadow-lg">
-              <img src={assetSrc(bottomLeftImg)} alt="Volunteer 2" />
+              <img src={assetSrc(bottomLeftImg)} alt="Volunteer 2" loading="lazy" decoding="async" />
             </figure>
 
             <figure className="orbit-avatar avatar-right shadow-lg"> 
-              <img src={assetSrc(rightImg)} alt="Volunteer 3" /> 
+              <img src={assetSrc(rightImg)} alt="Volunteer 3" loading="lazy" decoding="async" /> 
             </figure> */}
           </div>
         </div>

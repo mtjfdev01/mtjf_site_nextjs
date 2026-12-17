@@ -1,5 +1,3 @@
-'use client';
-
 import { assetSrc } from '@/lib/assetSrc';
 import "./index.css"
 import Link from 'next/link';

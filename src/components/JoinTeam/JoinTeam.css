@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600&display=swap');
-
 .join-team-section {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
